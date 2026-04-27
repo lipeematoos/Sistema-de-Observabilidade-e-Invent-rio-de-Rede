@@ -1,0 +1,81 @@
+RELATÓRIO DE OBSERVABILIDADE E INVENTÁRIO DE REDE
+Data/Hora: 2026-04-27 16:36:51
+================================================================================
+
+INVENTÁRIO GERAL
+--------------------------------------------------------------------------------
+Rede alvo: 192.168.1.0/24
+Switches monitorados: 2
+
+Totais por tipo:
+- Impressoras: 0
+- PCs/Notebooks: 0
+- Celulares: 0
+- Switches: 0
+- Outros: 1
+
+INVENTÁRIO DE ATIVOS
+--------------------------------------------------------------------------------
+          IP     Hostname          MAC   Fabricante Status Portas abertas Categoria
+192.168.1.12 Desconhecido Desconhecido Desconhecido     Up        Nenhuma    Outros
+
+TOPOLOGIA ESTIMADA
+--------------------------------------------------------------------------------
+        Switch         Porta Status Classificacao        Dispositivo conectado                 Observacao
+Switch-Andar-1        ether1     up      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether2     up      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether3   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether4   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether5   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether6   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether7   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether8   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1        ether9   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1       ether10   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1       ether11   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1       ether12   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1  Rede Interna   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1         vlan1   down      SAUDÁVEL Não inferido automaticamente Interface de VLAN ou trunk
+Switch-Andar-1 Administracao   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1      Ale_EIOP   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1     l2tp-out1   down      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1     Alexandre     up      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+Switch-Andar-1            lo     up      SAUDÁVEL Não inferido automaticamente  Sem observação específica
+
+ANÁLISE DE SAÚDE DE INTERFACES
+--------------------------------------------------------------------------------
+        Switch         Porta Status  Maior Uso (%) Classificacao
+Switch-Andar-1        ether1     up           8.28      SAUDÁVEL
+Switch-Andar-1        ether2     up           8.28      SAUDÁVEL
+Switch-Andar-1        ether3   down           0.00      SAUDÁVEL
+Switch-Andar-1        ether4   down           0.00      SAUDÁVEL
+Switch-Andar-1        ether5   down           0.00      SAUDÁVEL
+Switch-Andar-1        ether6   down           0.00      SAUDÁVEL
+Switch-Andar-1        ether7   down           0.00      SAUDÁVEL
+Switch-Andar-1        ether8   down           0.00      SAUDÁVEL
+Switch-Andar-1        ether9   down           0.00      SAUDÁVEL
+Switch-Andar-1       ether10   down           0.00      SAUDÁVEL
+Switch-Andar-1       ether11   down           0.00      SAUDÁVEL
+Switch-Andar-1       ether12   down           0.00      SAUDÁVEL
+Switch-Andar-1  Rede Interna   down           0.00      SAUDÁVEL
+Switch-Andar-1         vlan1   down           0.00      SAUDÁVEL
+Switch-Andar-1 Administracao   down           0.00      SAUDÁVEL
+Switch-Andar-1      Ale_EIOP   down           0.00      SAUDÁVEL
+Switch-Andar-1     l2tp-out1   down           0.00      SAUDÁVEL
+Switch-Andar-1     Alexandre     up           0.00      SAUDÁVEL
+Switch-Andar-1            lo     up           0.00      SAUDÁVEL
+
+GARGALOS E PORTAS CRÍTICAS
+--------------------------------------------------------------------------------
+Nenhum gargalo identificado.
+
+ESTATÍSTICAS POR SWITCH
+--------------------------------------------------------------------------------
+- Switch-Andar-1: 19 portas monitoradas | Críticas: 0 | Alto fluxo: 0
+
+OBSERVAÇÕES DE LIMITAÇÕES
+--------------------------------------------------------------------------------
+1. A inferência de dispositivo conectado usa apenas heurísticas de descrição de interface, hostname e vendor.
+2. Sem CAM table, LLDP ou BRIDGE-MIB ativos, o vínculo porta -> dispositivo é aproximado.
+3. Caso o switch não retorne ifHC counters, o script faz fallback para ifInOctets/ifOutOctets.
+4. Se houver informações ausentes, o relatório marca como 'Desconhecido' ou 'Não inferido automaticamente'.

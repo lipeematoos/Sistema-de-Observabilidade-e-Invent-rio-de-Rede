@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Observabilidade e Inventário de Rede</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        .button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .status.running {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+        }
+        .status.completed {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        .output {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .tabs {
+            display: flex;
+            margin: 20px 0;
+        }
+        .tab-button {
+            background-color: #e9ecef;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px 4px 0 0;
+        }
+        .tab-button.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 0 4px 4px 4px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Observabilidade e Inventário de Rede</h1>
+
+        <button id="executarBtn" class="button" onclick="executar()">Executar Observabilidade</button>
+
+        <div id="statusDiv" class="status" style="display: none;"></div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('relatorio')">Relatório Completo</button>
+            <button class="tab-button" onclick="showTab('inventario')">Inventário</button>
+            <button class="tab-button" onclick="showTab('topologia')">Topologia</button>
+            <button class="tab-button" onclick="showTab('saude')">Saúde</button>
+        </div>
+
+        <div id="relatorioTab" class="tab-content active">
+            <h3>Relatório Completo</h3>
+            <div id="relatorioOutput" class="output">Clique em "Executar Observabilidade" para iniciar.</div>
+        </div>
+
+        <div id="inventarioTab" class="tab-content">
+            <h3>Inventário de Ativos</h3>
+            <div id="inventarioOutput" class="output">Dados serão exibidos após a execução.</div>
+        </div>
+
+        <div id="topologiaTab" class="tab-content">
+            <h3>Mapa de Topologia</h3>
+            <div id="topologiaOutput" class="output">Dados serão exibidos após a execução.</div>
+        </div>
+
+        <div id="saudeTab" class="tab-content">
+            <h3>Análise de Saúde</h3>
+            <div id="saudeOutput" class="output">Dados serão exibidos após a execução.</div>
+        </div>
+    </div>
+
+    <script>
+        let statusInterval;
+
+        function executar() {
+            const btn = document.getElementById('executarBtn');
+            btn.disabled = true;
+            btn.textContent = 'Executando...';
+
+            fetch('/executar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'started') {
+                    document.getElementById('statusDiv').style.display = 'block';
+                    document.getElementById('statusDiv').className = 'status running';
+                    document.getElementById('statusDiv').textContent = 'Execução em andamento...';
+                    statusInterval = setInterval(checkStatus, 2000);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                btn.disabled = false;
+                btn.textContent = 'Executar Observabilidade';
+            });
+        }
+
+        function checkStatus() {
+            fetch('/status')
+            .then(response => response.json())
+            .then(data => {
+                const statusDiv = document.getElementById('statusDiv');
+                statusDiv.style.display = 'block';
+
+                if (data.status === 'running') {
+                    statusDiv.className = 'status running';
+                    statusDiv.textContent = 'Execução em andamento...';
+                } else if (data.status === 'completed') {
+                    statusDiv.className = 'status completed';
+                    statusDiv.textContent = 'Execução concluída!';
+                    document.getElementById('executarBtn').disabled = false;
+                    document.getElementById('executarBtn').textContent = 'Executar Observabilidade';
+                    clearInterval(statusInterval);
+                    updateOutputs(data.relatorio);
+                } else if (data.status === 'error') {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = 'Erro na execução!';
+                    document.getElementById('executarBtn').disabled = false;
+                    document.getElementById('executarBtn').textContent = 'Executar Observabilidade';
+                    clearInterval(statusInterval);
+                    document.getElementById('relatorioOutput').textContent = data.relatorio;
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao verificar status:', error);
+            });
+        }
+
+        function updateOutputs(relatorio) {
+            document.getElementById('relatorioOutput').textContent = relatorio;
+
+            // Aqui você pode parsear o relatório para extrair seções específicas
+            // Por simplicidade, mostramos o relatório completo em todas as abas
+            document.getElementById('inventarioOutput').textContent = relatorio;
+            document.getElementById('topologiaOutput').textContent = relatorio;
+            document.getElementById('saudeOutput').textContent = relatorio;
+        }
+
+        function showTab(tabName) {
+            // Esconder todas as abas
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar aba selecionada
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

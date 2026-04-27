@@ -1,10 +1,12 @@
 # Sistema de Observabilidade e Inventário de Rede
 
-Este repositório contém um script Python completo para descoberta de ativos de rede, classificação de dispositivos, monitoramento SNMP de switches, análise de desempenho e geração de relatório em terminal e arquivo `.txt`.
+Este repositório contém um script Python completo para descoberta de ativos de rede, classificação de dispositivos, monitoramento SNMP de switches, análise de desempenho e geração de relatório em terminal e arquivo `.txt`. Também inclui uma aplicação web local para execução mais fácil.
 
 ## Arquivos
 
 - `observabilidade_rede.py` - script principal pronto para rodar no Windows via PowerShell.
+- `app.py` - aplicação web Flask para executar o script via navegador.
+- `templates/index.html` - interface web para visualizar resultados.
 - `relatorio_observabilidade_rede.txt` - arquivo gerado pelo script com resultados estruturados.
 
 ## Dependências
@@ -12,7 +14,7 @@ Este repositório contém um script Python completo para descoberta de ativos de
 Instale as dependências no PowerShell:
 
 ```powershell
-pip install python-nmap pysnmp pandas
+pip install python-nmap pysnmp pandas flask
 ```
 
 ## Requisitos adicionais
@@ -32,11 +34,28 @@ No início do arquivo `observabilidade_rede.py`, ajuste as configurações:
 
 ## Como executar
 
+### Via Terminal (PowerShell)
+
 No PowerShell, navegue até a pasta `observabilidade_rede` e execute:
 
 ```powershell
 python observabilidade_rede.py
 ```
+
+### Via Interface Web (Recomendado)
+
+Para uma experiência mais amigável, execute a aplicação web:
+
+```powershell
+python app.py
+```
+
+Em seguida, abra seu navegador e acesse: `http://127.0.0.1:5000`
+
+A interface web permite:
+- Executar a observabilidade com um clique
+- Visualizar o progresso em tempo real
+- Ver os resultados organizados em abas (Relatório, Inventário, Topologia, Saúde)
 
 ## O que o script faz
 
